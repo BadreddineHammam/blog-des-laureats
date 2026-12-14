@@ -19,9 +19,10 @@
 Laravel with PHP is justified by the following needs of the project:
 
 - Its MVC architecture separates presentation, application logic, and data access.
-- Eloquent ORM simplifies management of the laureates, articles, categories, and users.
-- Blade provides reusable server-rendered layouts for the web interface.
-- Middleware centralizes administrator and author authorization.
+- Eloquent ORM simplifies management of the laureates, articles, categories, and users. //Eloquent ORM is the tool Laravel uses to communicate with databases using PHP code instead of writing SQL queries manually.
+- Blade provides reusable server-rendered layouts for the web interface.//(1)[Blade is Laravel's built-in templating engine. It helps you create the visual pages of your website using HTML and PHP.]//(2)[Laravel generates the HTML on the server and sends it to the browser.] //(3)[Layouts: Common page structures, such as navbar, footer and sidebar.]
+- 
+- Middleware centralizes administrator and author authorization.//(1)[Middleware in Laravel is like a security guard. It checks a user's request before allowing them to access a page or functionality.]//(2)[Puts the checks in one place instead of repeating them everywhere.]//(3)[Puts the checks in one place instead of repeating them everywhere.]//(3)[A user with full permissions]//
 - Built-in validation and protections against CSRF, XSS, and SQL injection address the application security requirements.
 - It can be reused by the web application and the native mobile build.
 
