@@ -1,58 +1,77 @@
 # Diagramme de classes
 
-Le diagramme de classes décrit les entités principales du Blog des Lauréats : le lauréat qui rédige les articles, l’article publié et la catégorie qui le classe.
+Le diagramme de classes décrit les entités principales du réseau social professionnel : les membres, leurs profils professionnels, leurs compétences et les actualités publiées.
 
 ```mermaid
 classDiagram
     direction TB
 
-    class Laureat {
+    class User {
         -int id
         -string nom
         -string email
         -string motDePasse
         -string role
-        -string bio
         -datetime createdAt
         +getNomComplet() string
-        +getArticles() List~Article~
+        +getProfile() Profile
     }
 
-    class Article {
+    class Profile {
         -int id
-        -string titre
-        -string slug
+        -int userId
+        -string titreProfessionnel
+        -text resume
+        -string secteur
+        -string visibilite
+        +getExperiences() List~Experience~
+        +getCompetences() List~Competence~
+    }
+
+    class Experience {
+        -int id
+        -int profileId
+        -string poste
+        -string entreprise
+        -date debut
+        -date fin
+    }
+
+    class Competence {
+        -int id
+        -string nom
+        -string niveau
+    }
+
+    class Publication {
+        -int id
+        -int auteurId
         -text contenu
         -string statut
-        -int auteurId
-        -int categorieId
         -datetime publieLe
-        +getAuteur() Laureat
-        +getCategorie() Categorie
+        +getAuteur() User
         +publier() void
         +depublier() void
     }
 
-    class Categorie {
-        -int id
-        -string nom
-        -string slug
-        +getArticles() List~Article~
-    }
-
-    Laureat "1" --> "0..*" Article : rédige
-    Categorie "1" --> "0..*" Article : classe
+    User "1" --> "1" Profile : possède
+    Profile "1" --> "0..*" Experience : présente
+    Profile "1" --> "0..*" Competence : possède
+    User "1" --> "0..*" Publication : publie
 ```
 
 ## Description des classes
 
-- **Lauréat** : compte de l’auteur, identifié par son nom, son adresse électronique et son rôle. Un lauréat peut rédiger plusieurs articles.
-- **Article** : contenu rédigé par un lauréat. Il possède un titre, un identifiant lisible (`slug`), un contenu, un statut (brouillon ou publié), une date de publication, ainsi qu’un auteur et une catégorie.
-- **Catégorie** : classement thématique des articles (par exemple : développement web, mobile, insertion professionnelle).
+- **User** : compte identifié par un nom, une adresse électronique, un mot de passe et un rôle.
+- **Profile** : présentation professionnelle d’un utilisateur, contenant un titre, un résumé, un secteur et une règle de visibilité.
+- **Experience** : parcours professionnel avec un poste, une entreprise et une période.
+- **Competence** : savoir-faire associé à un profil professionnel.
+- **Publication** : actualité professionnelle avec un auteur, un contenu, un statut et une date de publication.
 
 ## Relations
 
-- Un **lauréat** rédige de zéro à plusieurs **articles** ; chaque article possède exactement un auteur.
-- Une **catégorie** classe de zéro à plusieurs **articles** ; chaque article appartient à une catégorie.
+- Un utilisateur possède exactement un profil professionnel.
+- Un profil peut contenir plusieurs expériences et plusieurs compétences.
+- Un utilisateur peut publier plusieurs actualités professionnelles.
 
-Ces classes correspondent aux modèles Eloquent manipulés par les classes Service de l’application, la consultation d’un article publié étant la fonctionnalité livrée lors du premier sprint.
+Ces classes correspondent aux modèles Eloquent manipulés par les classes Service de l’application.

@@ -1,99 +1,61 @@
-# Technical Stack & Tooling — Laureates Blog
+# Stack technique — Réseau social professionnel
 
-**Project:** Laureates Blog (web and mobile article-reading application)  
-**Methodology:** Agile/Scrum and TDD
+## Choix retenus pour le socle
 
-## 1. Technical Requirements
-
-- Fast-loading article lists and laureate profiles.
-- Clear separation of UI, business logic, and data access.
-- Protection against SQL injection, XSS, and CSRF.
-- Secure author and administrator authentication.
-- Responsive desktop, tablet, and mobile interface.
-- Native Android access limited to reading articles.
-
-## 2. Backend
-
-### Laravel
-
-Laravel with PHP is justified by the following needs of the project:
-
-- Its MVC architecture separates presentation, application logic, and data access.
-- Eloquent ORM simplifies management of the laureates, articles, categories, and users. //Eloquent ORM is the tool Laravel uses to communicate with databases using PHP code instead of writing SQL queries manually.
-- Blade provides reusable server-rendered layouts for the web interface.//(1)[Blade is Laravel's built-in templating engine. It helps you create the visual pages of your website using HTML and PHP.]//(2)[Laravel generates the HTML on the server and sends it to the browser.] //(3)[Layouts: Common page structures, such as navbar, footer and sidebar.]
-- 
-- Middleware centralizes administrator and author authorization.//(1)[Middleware in Laravel is like a security guard. It checks a user's request before allowing them to access a page or functionality.]//(2)[Puts the checks in one place instead of repeating them everywhere.]//(3)[Puts the checks in one place instead of repeating them everywhere.]//(3)[A user with full permissions]//
-- Built-in validation and protections against CSRF, XSS, and SQL injection address the application security requirements.
-- It can be reused by the web application and the native mobile build.
-
-### MySQL
-
-MySQL is justified for this application because it is a suitable relational database for structured data:
-
-- Foreign keys preserve integrity between users, articles, categories, and laureates.
-- ACID transactions protect operations that modify the database.
-- Its integration with Laravel and Eloquent is mature and straightforward.
-- It supports both local Windows development and a production deployment.
-
-## 3. Frontend
-
-### Tailwind CSS
-
-- Tailwind CSS is justified by the need for a fast, consistent, and responsive interface.
-- Its utility classes reduce custom CSS while keeping the component appearance consistent.
-- Responsive breakpoints support desktop, tablet, and mobile layouts.
-- Vite removes unused CSS during production builds.
-
-### Preline UI
-
-- Preline UI is justified because it provides ready-to-use Tailwind components such as cards, menus, dialogs, and forms.
-- It accelerates interface development without introducing a complex frontend framework.
-- It is compatible with Tailwind CSS and Blade's server-rendered structure.
-
-### Alpine.js
-
-- Alpine.js is justified by the application's need for lightweight interactions.
-- It handles menus, filters, modals, and notifications without a complete SPA.
-- It keeps JavaScript complexity low compared with React or Vue.
-- It integrates directly with Blade-rendered pages.
-
-## 4. Mobile Development
-
-### NativePHP
-
-NativePHP is justified because the project only requires a native Android version for reading articles:
-
-- It packages Laravel and PHP as an Android application without requiring a separate web server.
-- It reuses the existing models, controllers, routes, Blade views, and Tailwind styles.
-- It maintains one codebase for web and mobile instead of synchronizing two separate applications.
-- It limits additional development to the required article browsing and reading features.
-
-| Criterion | NativePHP | API + Flutter/React Native |
+| Couche | Technologie | Rôle |
 |---|---|---|
-| Codebase | One | Two |
-| Development | Fast | Slower |
-| Maintenance | Centralized | Synchronization required |
-| Fit | Optimal for reading | Oversized for this scope |
+| Serveur | PHP 8.1+ et Laravel 10 | Routes, contrôleurs, validation, authentification et règles métier. |
+| Données | MySQL | Stockage relationnel des comptes, profils, publications et signalements. |
+| Présentation | Blade, HTML sémantique et CSS responsive | Pages rendues côté serveur et interface accessible. |
+| Tests | PHPUnit via `php artisan test` | Tests unitaires et tests de fonctionnalités HTTP. |
+| Assets | Vite (déjà présent dans le projet) | Compilation des fichiers CSS/JavaScript lorsqu'ils seront utilisés. |
+| Versionnement | Git | Historique des changements et collaboration. |
 
-## 5. Quality and AI Tooling
+Laravel et Blade suffisent au MVP : aucune SPA ni dépendance d'interface
+supplémentaire n'est requise pour le Sprint 0. La maquette HTML est autonome et
+ne dépend d'aucun CDN.
 
-### Automated Testing
+## Organisation applicative
 
-- Automated testing is justified by the project's TDD methodology and the need to prevent regressions.
-- PHPUnit or Pest supports the Red-Green-Refactor cycle in the Laravel ecosystem.
-- Unit and feature tests verify article creation, display, filtering, and access rules.
-- Tests are executed before integration and deployment.
+- Les routes web déclarent les URL et délèguent le traitement aux contrôleurs.
+- Les contrôleurs valident les entrées et utilisent les modèles Eloquent.
+- Blade affiche les données échappées par défaut ; les formulaires utilisent
+  les protections CSRF de Laravel.
+- Les règles d'autorisation protègent les profils privés et les actions de
+  modération.
+- Les tests de fonctionnalités vérifient les réponses HTTP et les règles
+  d'accès sans dépendre de l'interface visuelle.
 
-### AI Assistance
+## Bases de données
 
-**GitHub Copilot**
+Deux bases distinctes sont prévues pour empêcher les tests de modifier les
+données locales :
 
-- GitHub Copilot is justified because it is integrated with the development environment and supports the project's main technologies.
-- It assists with PHP/Laravel code, migrations, factories, validation, and tests.
-- It reduces repetitive boilerplate while the developer remains responsible for reviewing each proposal.
+| Usage | Nom de base | Fichier de configuration |
+|---|---|---|
+| Développement | `resaux_social` | `src/.env` |
+| Tests | `resaux_social_test` | `src/.env.testing` |
 
-**Antigravity**
+Les deux fichiers locaux doivent utiliser `DB_CONNECTION=mysql` et les
+paramètres MySQL de la machine. Les identifiants ne doivent jamais être ajoutés
+au dépôt. Copier `src/.env.example` vers `src/.env`, générer une clé avec
+`php artisan key:generate`, puis créer les deux bases avant les migrations.
+`.env.testing` doit contenir une clé d'application valide et des identifiants
+de test distincts de la production.
 
-- Antigravity is justified for coordinating multi-file work across the project.
-- It helps generate documentation and keep models, controllers, views, routes, and tests aligned.
-- It assists with repetitive terminal tasks and verification against the specifications.
+## Qualité et sécurité
+
+- Exécuter `php artisan test` avant intégration.
+- Valider les données côté serveur et appliquer les autorisations sur chaque
+  action non publique.
+- Limiter les données personnelles collectées et expliquer la visibilité du
+  profil.
+- Éviter les secrets dans Git ; réserver les fichiers `.env` à l'environnement
+  local.
+- Tester les vues sur mobile, au clavier et avec des contrastes suffisants.
+
+## Évolutions non retenues en Sprint 0
+
+Pas de NativePHP, application mobile, moteur de recommandation ou service
+externe : ces choix ajoutent de la maintenance sans être nécessaires pour
+valider le MVP web.

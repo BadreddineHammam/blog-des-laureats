@@ -2,11 +2,11 @@
 
 ## Stack technologique
 
-Les technologies et outils suivants ont été sélectionnés pour garantir la performance, la maintenabilité et la rapidité de la plateforme de publication des lauréats de Solicode Tanger.
+Les technologies et outils suivants ont été sélectionnés pour garantir la performance, la maintenabilité et la rapidité du réseau social professionnel.
 
 ### Technologies backend
 
-- **PHP et Laravel 13** : framework backend en architecture MVC, fournissant les routes, la validation, la gestion des erreurs (dont la page 404) et le rendu des gabarits Blade.
+- **PHP et Laravel 13** : framework backend en architecture MVC, fournissant les routes, la validation, la gestion des erreurs et le rendu des gabarits Blade.
 - **Architecture 3-tiers / MVC** : séparation entre la présentation, la logique métier et l’accès aux données, avec un **contrôleur mince** qui délègue le traitement à une **classe Service**.
 
 ### Technologies frontend
@@ -17,13 +17,13 @@ Les technologies et outils suivants ont été sélectionnés pour garantir la pe
 
 ### Base de données
 
-- **MySQL** : système de gestion de base de données relationnelle fiable, utilisé pour stocker les articles, les catégories et les comptes des lauréats.
+- **MySQL** : système de gestion de base de données relationnelle fiable, utilisé pour stocker les comptes, les profils, les compétences, les expériences et les publications.
 
 ### Outils et utilitaires externes
 
 - **Mermaid** : génération des diagrammes de contexte, de cas d’utilisation et de classes à partir d’une syntaxe textuelle.
 - **Git et GitHub CLI (`gh`)** : gestion des versions, branches dédiées par sprint et publication du dépôt.
-- **Agent IA (Antigravity / Copilot)** : skills natifs et règles Always-On pour assister la rédaction et le développement.
+- **Agent IA (Antigravity / Copilot)** : assistance à la rédaction technique et au développement.
 - **Markdown et Marp** : rédaction de la documentation et des diaporamas de restitution.
 - **Node.js** : compilation automatique du rapport modulaire (`concat-chapitres.js`).
 
@@ -33,8 +33,8 @@ Les technologies et outils suivants ont été sélectionnés pour garantir la pe
 
 Le modèle MVC répartit l'application en trois rôles :
 
-- **Modèle** : représente les données et les règles qui leur sont liées (articles, catégories, comptes des lauréats).
-- **Vue** : affiche les informations et reçoit les actions de l'utilisateur, au moyen des gabarits Blade.
+- **Modèle** : représente les données et les règles liées aux utilisateurs, profils, compétences et publications.
+- **Vue** : affiche les informations et reçoit les actions de l'utilisateur au moyen des gabarits Blade.
 - **Contrôleur** : reçoit une action, sollicite la logique métier et transmet le résultat à la vue.
 
 ```mermaid
@@ -57,7 +57,7 @@ Dans le projet, MVC est fourni par Laravel : les routes associent une URL à un 
 
 Cette architecture sépare l’application en couches qui communiquent de proche en proche :
 
-- **Présentation** : gabarits Blade responsives (HTML5, CSS3/Tailwind, JavaScript) ; envoie les requêtes et affiche les réponses.
+- **Présentation** : gabarits Blade responsifs (HTML5, CSS3/Tailwind, JavaScript) ; envoie les requêtes et affiche les réponses.
 - **Logique métier** : contrôleurs minces et classes Service qui appliquent les règles du projet.
 - **Accès aux données** : modèles Eloquent qui lisent et écrivent dans la base MySQL.
 
@@ -78,25 +78,25 @@ _Figure 2 — Les trois tiers séparent l’interface, le traitement des opérat
 
 ### Architecture globale
 
-Le Blog des Lauréats permet à un lauréat de Solicode Tanger de rédiger, publier et administrer ses articles, et aux apprenants de consulter ces retours d’expérience. L’application est déployée en ligne et repose sur Laravel, Blade et MySQL.
+Le réseau social professionnel permet aux apprenants, aux lauréats et aux recruteurs de présenter leurs parcours professionnels, découvrir des membres et partager des actualités utiles. L’application est déployée en ligne et repose sur Laravel, Blade et MySQL.
 
 ```mermaid
 flowchart LR
-    U[Utilisateur<br/>lauréat ou apprenant] <-->|interface| UI[Navigateur<br/>gabarits Blade]
+    U[Utilisateur<br/>membre ou recruteur] <-->|interface| UI[Navigateur<br/>gabarits Blade]
     UI -->|requête HTTP| R[Routes Laravel<br/>routes/web.php]
-    R --> C[Contrôleur mince<br/>ArticleController]
-    C --> S[Classe Service<br/>ArticleService]
-    S --> M[Modèle Eloquent<br/>Article, Catégorie, Lauréat]
+    R --> C[Contrôleur mince<br/>ProfileController]
+    C --> S[Classe Service<br/>ProfileService]
+    S --> M[Modèle Eloquent<br/>User, Profile, Competence]
     M <--> D[(Base MySQL)]
     S -->|résultat ou erreur 404| C
     C -->|vue Blade| UI
 ```
 
-_Figure 3 — Architecture globale du Blog des Lauréats._
+_Figure 3 — Architecture globale du réseau social professionnel._
 
 Le parcours d’une requête est le suivant :
 
-1. Le navigateur demande l’URL d’un article (`/articles/{slug}`).
-2. La route Laravel transmet la requête à `ArticleController`, qui reste mince et délègue le travail à `ArticleService`.
-3. Le service lit l’article via le modèle Eloquent, puis déclenche une erreur 404 si l’article n’existe pas ou n’est pas publié.
-4. Le contrôleur transmet les données à la vue Blade, qui renvoie la page HTML consultable.
+1. Le navigateur demande l’URL d’un profil professionnel (`/profiles/{id}`).
+2. La route Laravel transmet la requête à `ProfileController`, qui reste mince et délègue le travail à `ProfileService`.
+3. Le service lit le profil via les modèles Eloquent et vérifie les règles de visibilité.
+4. Le contrôleur transmet les données autorisées à la vue Blade, qui renvoie la page HTML consultable.

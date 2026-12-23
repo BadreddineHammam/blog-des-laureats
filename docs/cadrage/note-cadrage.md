@@ -1,73 +1,94 @@
-# Note de Cadrage — Blog des Lauréats
+# Note de cadrage — Réseau social professionnel
 
-**Projet :** Blog des Lauréats  
-**Établissement :** Solicode Tanger  
-**Référent pédagogique :** ESSARRAJ Fouad  
-**Product Owner :** Groupe 1
+**Projet :** Réseau social professionnel
+**Public cible :** grand public professionnel
+**Équipe et Product Owner :** à confirmer par le groupe
 
-## 1. Contexte et Enjeux
+## 1. Contexte
 
-Le Blog des Lauréats est une plateforme web destinée à valoriser les parcours professionnels des anciens apprenants de Solicode.
+Les profils, compétences, réalisations et échanges professionnels sont
+dispersés entre plusieurs services. Le projet vise à offrir un espace où toute
+personne peut présenter son parcours, découvrir des professionnels et partager
+des actualités liées au travail.
 
-Elle permettra de centraliser les témoignages, les expériences et les réalisations des lauréats afin de faciliter le partage de connaissances entre les différentes promotions et de renforcer la visibilité de la communauté.
+Les constats utilisateurs de ce document sont des hypothèses de cadrage. Ils
+devront être validés par des entretiens et des tests avec les publics visés ;
+aucune enquête terrain n'est revendiquée à ce stade.
 
-## 2. Objectif Stratégique SMART
+## 2. Objectif
 
-Concevoir et développer une plateforme web responsive permettant aux lauréats de partager leurs expériences professionnelles, aux visiteurs de consulter les articles et les profils, et aux administrateurs de gérer les publications.
+À la fin du projet, livrer une application web responsive ouverte au grand
+public professionnel, permettant de créer un profil, de découvrir des
+professionnels et de consulter ou publier des actualités avec des règles de
+visibilité et de modération.
 
-- **Spécifique (S) :** proposer des espaces de consultation, de contribution et d'administration.
-- **Mesurable (M) :** valider les fonctionnalités à travers des tests et des critères d'acceptation définis dans le Product Backlog.
-- **Atteignable (A) :** organiser le développement en sprints Scrum.
-- **Réaliste (R) :** utiliser Laravel, MySQL, Blade, Tailwind CSS, Preline UI et Alpine.js.
-- **Temporel (T) :** livrer un MVP fonctionnel à la fin du cycle de développement.
+- **Spécifique :** centraliser les profils, les publications et la découverte
+  de professionnels, quels que soient leur établissement ou leur parcours.
+- **Mesurable :** vérifier chaque parcours et critère d'acceptation du backlog
+  par des tests et une recette produit.
+- **Atteignable :** livrer progressivement un MVP en sprints Scrum.
+- **Réaliste :** s'appuyer sur Laravel, PHP, MySQL et des vues Blade.
+- **Temporel :** le calendrier et la date de livraison seront fixés par le
+  Product Owner ; ils ne sont pas définis dans ce cadrage.
 
-## 3. Périmètre du Projet
+## 3. Périmètre du MVP
 
-### In-Scope — Fonctionnalités incluses
+### Inclus
 
-- Consultation et recherche des articles.
-- Filtrage par catégories.
-- Consultation des profils des lauréats.
-- Authentification et gestion des profils.
-- Création, modification et soumission des articles.
-- Administration des utilisateurs, catégories et publications.
-- Modération et gestion des statuts des articles.
+- Inscription, connexion et gestion du profil professionnel.
+- Consultation et recherche de profils publics.
+- Fil d'actualités professionnelles et publication de contenu par un membre.
+- Suivi de profils pour personnaliser les actualités consultées.
+- Signalement et modération des contenus.
+- Interface web responsive et accessible au clavier.
 
-### Out-of-Scope — Fonctionnalités exclues
+### Exclu de la première version
 
-- Messagerie instantanée.
-- Paiement et abonnements en ligne.
-- Applications mobiles natives.
-- Réseau social complexe.
-- Recommandations par intelligence artificielle.
-- Synchronisation avec des plateformes externes.
+- Messagerie instantanée et appels audio/vidéo.
+- Offres d'emploi, candidatures et gestion complète du recrutement.
+- Application mobile native.
+- Recommandations automatisées par intelligence artificielle.
+- Synchronisation automatique avec des réseaux tiers.
+- Monétisation, publicité et abonnements payants.
 
-Toute modification du périmètre devra être validée par le Product Owner.
+Tout ajout de périmètre est discuté et priorisé par le Product Owner avant
+d'être intégré au backlog.
 
-## 4. Parties Prenantes
+## 4. Parties prenantes
 
-- **Product Owner — Groupe 1 :** recueillir les besoins, définir les priorités et valider les fonctionnalités.
-- **Équipe de développement :** concevoir, développer et tester la plateforme.
-- **Visiteurs :** consulter les articles et découvrir les lauréats.
-- **Lauréats contributeurs :** partager leurs parcours et leurs expériences professionnelles.
-
-## 5. Contraintes et Facteurs Clés de Succès
-
-**Contraintes techniques :** Laravel, MySQL, Blade, Tailwind CSS, Preline UI et Alpine.js.
-
-**Contraintes organisationnelles :** respect des sprints, des priorités et des délais de validation.
-
-**Contraintes réglementaires :** protection des données personnelles conformément à la loi marocaine 09-08 et aux obligations applicables.
-
-**Accessibilité :** interface responsive, navigation au clavier, contrastes adaptés et HTML sémantique, en référence aux WCAG 2.2.
-
-**Facteurs clés de succès :** simplicité d'utilisation, qualité des contenus, fluidité de la modération et sécurité de la plateforme.
-
-## 6. Risques et Stratégies d'Atténuation
-
-| Risques | Stratégies d'atténuation |
+| Partie prenante | Attente / responsabilité |
 |---|---|
-| Indisponibilité des contenus | Anticiper la collecte et prévoir des données de démonstration. |
-| Retard des sprints | Prioriser et décomposer les tâches. |
-| Évolution du périmètre | Faire valider les changements par le Product Owner. |
-| Problèmes de sécurité | Protéger les accès et contrôler les autorisations. |
+| Personne en recherche d'emploi | Présenter ses compétences et découvrir des professionnels. |
+| Professionnel / indépendant | Présenter son expérience et partager des actualités. |
+| Recruteur / entreprise | Découvrir les profils publics et les compétences pertinentes. |
+| Personne en formation ou reconversion | Découvrir des parcours, conseils et contacts professionnels. |
+| Modérateur | Traiter les signalements et faire respecter les règles de publication. |
+| Product Owner | Valider le périmètre, les priorités et les critères de recette. |
+| Équipe de réalisation | Concevoir, développer, tester et documenter le produit. |
+
+## 5. Contraintes et critères de réussite
+
+- **Technique :** Laravel/PHP, MySQL, Blade, HTML, CSS et JavaScript selon le
+  besoin ; configuration séparée pour développement et tests.
+- **Données personnelles :** collecter le minimum utile, expliquer la visibilité
+  du profil et appliquer les obligations de protection des données pertinentes,
+  notamment la loi marocaine 09-08 lorsque celle-ci s'applique.
+- **Accessibilité :** HTML sémantique, contrastes lisibles, navigation clavier,
+  libellés de formulaires et adaptation mobile.
+- **Réussite produit :** les utilisateurs comprennent les profils et le fil,
+  savent contrôler les informations visibles et peuvent signaler un contenu.
+- **Réussite technique :** les parcours prioritaires disposent de critères
+  testables et les tests automatisés passent.
+
+Les indicateurs chiffrés d'usage et de performance seront définis après la
+validation du MVP ; aucune mesure de production n'existe en Sprint 0.
+
+## 6. Risques et réponses
+
+| Risque | Réponse prévue |
+|---|---|
+| Besoins supposés plutôt que validés | Réaliser des entretiens et tests de maquette. |
+| Publication de contenu inapproprié | Définir les règles, le signalement et la modération. |
+| Exposition involontaire de données | Rendre la visibilité compréhensible et appliquer des contrôles d'accès. |
+| Trop de fonctionnalités pour le délai | Prioriser le MVP et reporter les options. |
+| Faible adoption du grand public | Tester avec des personnes aux parcours professionnels variés. |

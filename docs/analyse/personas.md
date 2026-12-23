@@ -1,103 +1,77 @@
-# User Personas — Laureates’ Blog
+# Personas — Réseau social professionnel
 
+> Personas fictives basées sur des hypothèses produit, à confronter à des
+> entretiens. Les âges et données personnelles non nécessaires ne sont pas
+> inventés.
 
-## Primary and Secondary Personas
+## Persona principale — Lina, en recherche d'emploi
 
-- A **Primary Persona** represents a main audience whose needs should guide the product. For the Laureates’ Blog, the primary personas are **Israa**, a learner looking for practical guidance, and **Amine**, an employed graduate who wants to share his experience.
-- A **Secondary Persona** represents another important user whose needs support the primary audiences. **Khawla**, the trainer and moderator, reviews articles and helps ensure they are useful and ready for publication.
+**Contexte :** prépare sa candidature à un premier emploi et veut présenter
+ses compétences et expériences transférables. Utilise principalement son
+téléphone et connaît peu les professionnels du secteur.
 
-## Primary Persona — Israa (Learner)
+**Objectifs**
 
-### Identity
+- Découvrir des professionnels de son secteur et mieux comprendre leurs parcours.
+- Identifier les compétences recherchées et les expériences à mettre en avant.
+- Trouver une manière respectueuse d'entrer en contact.
 
-- **Name:** Israa
-- **Age:** Not specified in the empathy map
-- **Role:** Learner seeking feedback and guidance from graduates
-- **Background:** Preparing for a first internship and technical interviews.
-- **Illustrative quote, not a real user verbatim:** “I want practical advice from graduates so I know what to expect before my first interview.”
+**Freins**
 
-### Profile and Daily Context
+- Profils et conseils dispersés sur plusieurs services.
+- Doute sur la fraîcheur des informations.
+- Hésitation à rendre ses propres coordonnées publiques.
 
-Israa is building her technical skills and looking for guidance as she prepares to enter the job market. She searches Google and YouTube for tutorials and examples, often reading on her phone during her commute. She is especially interested in concrete experiences that reflect her training and the local job market.
+**Scénario :** Lina recherche des profils par spécialité, consulte les
+compétences et projets d'une professionnelle, puis suit ses actualités. Elle
+peut utiliser les informations publiques sans publier son numéro de téléphone.
 
-### Key Goals and Motivations
+## Persona principale — Yassine, professionnel indépendant
 
-- Understand what to expect in a first internship and technical interview.
-- Learn from graduates’ concrete career experiences.
-- Find advice relevant to her training and the local job market.
-- Feel more prepared by knowing what to practice and what questions to expect.
+**Contexte :** exerce comme indépendant et souhaite maintenir une présence
+professionnelle simple et développer ses relations sans y consacrer beaucoup
+de temps.
 
-### Frustrations and Blockers (Pains)
+**Objectifs**
 
-- Search results and tutorials may lack local context.
-- Useful guidance can be scattered across websites and videos.
-- She may feel anxious about interviews and unsure how to prepare.
-- Advice that is not based on real experience may feel too generic to apply.
+- Présenter son expérience, ses compétences et les projets de ses clients.
+- Partager des nouvelles utiles et développer son réseau.
+- Contrôler ce qui est visible et mettre à jour son profil facilement.
 
-### Concrete Usage Scenario
+**Freins**
 
-Israa is preparing for her first technical interview. During her commute, she opens the Laureates’ Blog on her phone and browses articles about internships and technical interviews. She reads a graduate’s account of preparing for an interview, saves the practical advice, and uses it to plan what to review that evening. The scenario reflects the empathy map’s profile and should be validated with learners.
+- Formulaires longs et profils difficiles à maintenir.
+- Publications qui se perdent dans un fil trop bruyant.
+- Manque de contrôle sur la visibilité ou les sollicitations.
 
-## Primary Persona — Amine (Employed Graduate)
+**Scénario :** Yassine complète son profil, publie une actualité sur une
+réalisation récente et ajuste la visibilité de ses coordonnées. Il peut
+modifier ou retirer sa publication.
 
-### Identity
+## Persona secondaire — Salma, recruteuse
 
-- **Name:** Amine
-- **Age:** Not specified in the empathy map
-- **Role:** Employed graduate who wants to share his career journey
-- **Background:** Wants to help current learners with career and technical advice while balancing work responsibilities.
-- **Illustrative quote, not a real user verbatim:** “I want to share what I’ve learned, but publishing should fit around my work.”
+**Contexte :** cherche des profils correspondant à des besoins de recrutement
+et consulte uniquement les informations rendues publiques par les membres.
 
-### Profile and Daily Context
+**Objectifs**
 
-Amine is working and has experience that could help current learners. He shares technical snippets on GitHub, and sometimes answers learners’ questions through WhatsApp. His time is limited, and maintaining a personal blog would add work. He wants a manageable way to explain his experience so it can be found and used by future learners.
+- Rechercher par compétence et consulter un profil lisible.
+- Comprendre l'expérience et les projets sans collecter de données privées.
+- Contacter une personne uniquement par un canal qu'elle a choisi d'afficher.
 
-### Key Goals and Motivations
+**Freins**
 
-- Give back to the school community and support current learners.
-- Share career lessons and technical knowledge in a useful format.
-- Make his experience easier to find than posts that disappear in a social feed or answers shared in private messages.
-- Contribute without having to set up or maintain a personal blog.
+- Profils incomplets ou non actualisés.
+- Résultats sans filtres utiles ni contexte de compétences.
+- Incertitude sur le consentement lié aux coordonnées.
 
-### Frustrations and Blockers (Pains)
+**Scénario :** Salma filtre les profils publics par secteur et compétence,
+ouvre un profil et utilise uniquement le canal professionnel que la personne a
+choisi de publier.
 
-- Technical posts on LinkedIn can quickly get lost in the feed.
-- Sharing code on GitHub without an explanation may not give learners enough context.
-- Answers sent through WhatsApp are difficult to archive and reuse.
-- Maintaining a personal blog takes time, and he may be unsure whether his experience is ready to publish.
+## Besoins transverses
 
-### Concrete Usage Scenario
-
-Amine wants to explain a technical lesson from his career to current learners. He drafts an article for the Laureates’ Blog, adds context to a code example, and submits it for review rather than setting up a personal blog. He receives feedback from the moderator, makes any requested changes, and the approved article becomes available for learners to find later.
-
-## Secondary Persona — Khawla (Trainer and Moderator)
-
-### Identity
-
-- **Name:** Khawla
-- **Age:** Not specified in the empathy map
-- **Role:** Trainer and content moderator
-- **Background:** Reviews and validates graduate articles before publication so that they are relevant and useful to learners.
-- **Illustrative quote, not a real user verbatim:** “Graduate stories can help learners, and articles need a quality review before publication.”
-
-### Profile and Daily Context
-
-Khawla supports learners and maintains connections with graduates. She sometimes invites graduates to class to share their experiences and manually follows graduates’ career progress. As a moderator, she checks that submitted articles are clear, technically sound, and relevant before they are published.
-
-### Key Goals and Motivations
-
-- Help learners benefit from graduates’ experience.
-- Ensure articles are accurate, clear, and relevant before publication.
-- Make the review process understandable for contributors.
-- Keep graduate knowledge available beyond informal talks and messages.
-
-### Frustrations and Blockers (Pains)
-
-- Graduate experiences shared orally may not be archived for future learners.
-- Manually following graduates and contributions takes effort.
-- Without a central tool, useful content and follow-up can be difficult to organize.
-- She needs to review quality before articles go live.
-
-### Concrete Usage Scenario
-
-Khawla receives a graduate’s article for review. She checks its technical explanations, clarity, and relevance to current learners. If it needs work, she gives the author specific feedback and tracks the article while revisions are made. Once the article meets the review criteria, she approves it for publication so learners can read and refer to it later.
+- Expliciter les réglages de visibilité et les règles de publication.
+- Proposer des formulaires courts avec des aides compréhensibles.
+- Prévoir signalement et modération des contenus.
+- Rendre les parcours essentiels utilisables sur mobile et au clavier.
