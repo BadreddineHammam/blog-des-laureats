@@ -12,7 +12,7 @@ class Article extends Model
     /** @use HasFactory<ArticleFactory> */
     use HasFactory;
 
-    protected $fillable = [
+    protected $fillable = [   
         'title',
         'slug',
         'excerpt',
